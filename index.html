@@ -144,7 +144,7 @@ em { font-style: italic; color: var(--gold); }
 
 /* Футер */
 .footer { background: #0d0d0d; padding: 70px 0 30px; border-top: 1px solid var(--line); }
-.footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 3rem; }
+.footer__grid { display: grid; grid-template-columns: 1.3fr 1fr .8fr 1fr 1fr; gap: 2rem; margin-bottom: 3rem; }
 .info-row { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2.5rem; }
 .info-row li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.6rem; color: var(--muted); }
 .info-row strong { display: block; color: var(--text); margin-bottom: .2rem; }
@@ -189,6 +189,7 @@ em { font-style: italic; color: var(--gold); }
   .about { grid-template-columns: 1fr; gap: 2.5rem; }
   .steps { grid-template-columns: 1fr; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
+  .footer__contacts { grid-column: 1 / -1; }
   .header__phone { display: none; }
 }
 @media (max-width: 760px) {
@@ -199,7 +200,6 @@ em { font-style: italic; color: var(--gold); }
   .section { padding: 80px 0; }
   .about__photos img { height: 260px; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
-  .footer__contacts { grid-column: 1 / -1; }
   .slogan { letter-spacing: .06em; font-size: .78rem; white-space: nowrap; }
   .hero__facts { gap: 1.6rem; }
 }
@@ -341,8 +341,10 @@ em { font-style: italic; color: var(--gold); }
     <div>
       <h4>Режим работы</h4>
       <p>Ежедневно<br />10:00 – 00:00</p>
-      <h4 style="margin-top:1.4rem">Оплата</h4>
-      <p>Картой, наличными,<br />переводом, по QR-коду</p>
+    </div>
+    <div>
+      <h4>Оплата</h4>
+      <p>Картой, наличными, переводом, по QR-коду</p>
     </div>
     <div class="footer__contacts">
       <h4>Связь</h4>
