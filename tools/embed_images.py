@@ -17,13 +17,21 @@ files["real-manty"] = ROOT / "images" / "manty.jpeg"
 files["real-tripe"] = ROOT / "images" / "tripe-stirfry.jpeg"
 files["real-table"] = ROOT / "images" / "hero-table.jpeg"
 files.pop("logo", None)
+# логотип и значок — PNG с прозрачным фоном
+PNG = {"brand-logo": ROOT / "images" / "brand-logo.png", "brand-icon": ROOT / "images" / "brand-icon.png"}
+files.update(PNG)
 
 html = HTML.read_text(encoding="utf-8")
-used = set(re.findall(r'(?:img|data-img|data-bg)[:=] ?"([\w-]+)"', html))
+used = set(re.findall(r'(?:img|data-img|data-bg)[:=] ?"([\w-]+)"', html)) | set(PNG)
 
 images = {}
 for name, path in files.items():
     if name not in used:
+        continue
+    if name in PNG:
+        buf = io.BytesIO()
+        Image.open(path).convert("RGBA").save(buf, "PNG", optimize=True)
+        images[name] = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
         continue
     im = Image.open(path).convert("RGB")
     w = MAX_W.get(name, DEFAULT_W)
