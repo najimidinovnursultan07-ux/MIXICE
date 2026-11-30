@@ -152,6 +152,13 @@ em { font-style: italic; color: var(--gold); }
 .footer h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .15em; color: var(--muted); margin-bottom: .8rem; font-weight: 600; }
 .footer a:hover { color: var(--accent-2); }
 .footer__maps { margin-top: .4rem; font-size: .9rem; }
+.contacts { list-style: none; display: grid; gap: .8rem; }
+.contacts a { display: inline-flex; align-items: center; gap: .75rem; font-weight: 500; }
+.contacts__ic { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; flex: none; transition: transform .2s; }
+.contacts a:hover .contacts__ic { transform: scale(1.08); }
+.contacts__ic--phone { background: var(--accent); }
+.contacts__ic--ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+.contacts__ic--wa { background: #25d366; }
 .footer__bottom { font-size: .82rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
 
 /* Корзина */
@@ -336,11 +343,11 @@ em { font-style: italic; color: var(--gold); }
     </div>
     <div>
       <h4>Связь</h4>
-      <p>
-        <a href="tel:+996555353590">+996 555 353 590</a><br />
-        <a href="https://www.instagram.com/mixice.kg/" target="_blank" rel="noopener">Instagram @mixice.kg</a><br />
-        <a href="#" data-whatsapp>WhatsApp</a>
-      </p>
+      <ul class="contacts">
+        <li><a href="tel:+996555353590"><span class="contacts__ic contacts__ic--phone"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span>+996 555 353 590</a></li>
+        <li><a href="https://www.instagram.com/mixice.kg/" target="_blank" rel="noopener"><span class="contacts__ic contacts__ic--ig"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span>@mixice.kg</a></li>
+        <li><a href="#" data-whatsapp><span class="contacts__ic contacts__ic--wa"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg></span>WhatsApp</a></li>
+      </ul>
     </div>
   </div>
   <div class="container footer__bottom muted">© <span id="year"></span> MIXICE — семейное кафе</div>
