@@ -154,7 +154,7 @@ em { font-style: italic; color: var(--gold); }
 .footer__maps { margin-top: .4rem; font-size: .9rem; }
 .slogan { text-transform: uppercase; letter-spacing: .14em; font-size: .85rem; font-weight: 700; color: var(--accent-2); }
 .contacts { list-style: none; display: grid; gap: .8rem; }
-.contacts a { display: inline-flex; align-items: center; gap: .75rem; font-weight: 500; }
+.contacts a { display: inline-flex; align-items: center; gap: .75rem; font-weight: 500; white-space: nowrap; }
 .contacts__ic { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; flex: none; transition: transform .2s; }
 .contacts a:hover .contacts__ic { transform: scale(1.08); }
 .contacts__ic--phone { background: var(--accent); }
@@ -199,6 +199,8 @@ em { font-style: italic; color: var(--gold); }
   .section { padding: 80px 0; }
   .about__photos img { height: 260px; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
+  .footer__contacts { grid-column: 1 / -1; }
+  .slogan { letter-spacing: .06em; font-size: .78rem; white-space: nowrap; }
   .hero__facts { gap: 1.6rem; }
 }
 </style>
@@ -342,7 +344,7 @@ em { font-style: italic; color: var(--gold); }
       <h4 style="margin-top:1.4rem">Оплата</h4>
       <p>Картой, наличными,<br />переводом, по QR-коду</p>
     </div>
-    <div>
+    <div class="footer__contacts">
       <h4>Связь</h4>
       <ul class="contacts">
         <li><a href="tel:+996555353590"><span class="contacts__ic contacts__ic--phone"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span>+996 555 353 590</a></li>
