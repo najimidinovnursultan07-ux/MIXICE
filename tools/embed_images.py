@@ -9,20 +9,23 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 HTML = ROOT / "index.html"
-MAX_W = {"real-sushi-board": 1600}  # фон первого экрана — крупнее
+MAX_W = {"real-sushi-board": 1600, "real-table": 1200}  # фоны первого экрана — в полном размере
+HERO = {"real-sushi-board", "real-table", "hero-rolls-m"}
 DEFAULT_W = 720
 
 files = {p.stem: p for p in sorted((ROOT / "images" / "menu").glob("*.jpg"))}
 files["real-manty"] = ROOT / "images" / "manty.jpeg"
 files["real-tripe"] = ROOT / "images" / "tripe-stirfry.jpeg"
 files["real-table"] = ROOT / "images" / "hero-table.jpeg"
+files["hero-rolls-m"] = ROOT / "WhatsApp Image 2026-11-29 at 12.01.23 (1).jpeg"  # фон первого экрана на телефоне
+MAX_W["hero-rolls-m"] = 1200
 files.pop("logo", None)
 # логотип и значок — PNG с прозрачным фоном
 PNG = {"brand-logo": ROOT / "images" / "brand-logo.png", "brand-icon": ROOT / "images" / "brand-icon.png"}
 files.update(PNG)
 
 html = HTML.read_text(encoding="utf-8")
-used = set(re.findall(r'(?:img|data-img|data-bg)[:=] ?"([\w-]+)"', html)) | set(PNG)
+used = set(re.findall(r'(?:img|data-img|data-bg|data-bg-m)[:=] ?"([\w-]+)"', html)) | set(PNG)
 
 images = {}
 for name, path in files.items():
@@ -38,7 +41,7 @@ for name, path in files.items():
     if im.width > w:
         im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
     buf = io.BytesIO()
-    im.save(buf, "JPEG", quality=80, optimize=True, progressive=True)
+    im.save(buf, "JPEG", quality=90 if name in HERO else 80, optimize=True, progressive=True)
     images[name] = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 missing = sorted(used - images.keys())
