@@ -67,8 +67,10 @@ em { font-style: italic; color: var(--gold); }
 .hero__bg { position: absolute; inset: 0; background-image: var(--bg); background-size: cover; background-position: center; }
 .hero__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,12,12,.9) 0%, rgba(12,12,12,.62) 45%, rgba(12,12,12,.15) 100%); }
 .hero__content { position: relative; }
-.hero__content h1 { max-width: 760px; margin-bottom: 1.4rem; }
-.hero__lead { max-width: 540px; color: #d6d0c7; font-size: 1.1rem; margin-bottom: 2.2rem; }
+.hero__content h1 { max-width: 760px; margin-bottom: 1.4rem; color: var(--accent-2); text-shadow: 0 3px 0 var(--gold), 0 10px 26px rgba(0,0,0,.55); }
+.hero__content h1 em { color: inherit; }
+.hero__eyebrow { color: var(--gold); }
+.hero__lead { max-width: 720px; color: #d6d0c7; font-size: 1.1rem; margin-bottom: 2.2rem; }
 .hero__buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 3.5rem; }
 .hero__facts { list-style: none; display: flex; flex-wrap: wrap; gap: 2.5rem; }
 .hero__facts li { display: flex; flex-direction: column; }
@@ -240,9 +242,9 @@ em { font-style: italic; color: var(--gold); }
   <div class="hero__bg" data-bg="real-sushi-board" data-bg-m="hero-rolls-m"></div>
   <div class="container hero__content">
     <img class="hero__logo" data-img="brand-logo" alt="MIXICE — семейное кафе" />
-    <p class="eyebrow">Роллы · Пицца · Национальная кухня</p>
+    <p class="eyebrow hero__eyebrow">Роллы · Пицца · Национальная кухня</p>
     <h1>Мир <em>вкусной еды</em></h1>
-    <p class="hero__lead">Семейное кафе MIXICE на ул. Ахунбаева: роллы и сеты, пицца, бургеры, шаурма, крылышки, манты, плов и лагман. Доставка и самовывоз.</p>
+    <p class="hero__lead">Семейное кафе MIXICE на ул. Ахунбаева:<br />Роллы и сеты, пицца, бургеры, шаурма, крылышки, манты, плов и лагман.<br />Доставка и самовывоз.</p>
     <div class="hero__buttons">
       <a href="#menu" class="btn btn--primary">Заказать доставку</a>
       <a href="tel:+996555353590" class="btn btn--ghost">Позвонить</a>
@@ -335,7 +337,6 @@ em { font-style: italic; color: var(--gold); }
   <div class="container footer__grid">
     <div>
       <a href="#top" class="logo"><img data-img="brand-logo" alt="MIXICE — семейное кафе" loading="lazy" /></a>
-      <p class="slogan">Мир вкусной еды</p>
     </div>
     <div>
       <h4>Адрес</h4>
