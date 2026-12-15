@@ -83,8 +83,7 @@ em { font-style: normal; }
 /* Фото показываем целиком, без обрезки; поля — в цвет тёмного фона афиш */
 .dish__img { aspect-ratio: 4 / 3; overflow: hidden; background: #0c0a09; }
 .dish__img img { width: 100%; height: 100%; object-fit: contain; }
-/* Комбо: афиша целиком, карточки крупнее */
-.menu-grid--combo { grid-template-columns: repeat(3, 1fr); }
+/* Комбо: афиша целиком */
 .menu-grid--combo .dish__img { aspect-ratio: 2 / 3; }
 .dish__body { padding: 1rem 1.1rem 1.1rem; display: flex; flex-direction: column; flex: 1; }
 .dish__title { font-size: 1rem; font-weight: 800; line-height: 1.3; margin-bottom: .3rem; letter-spacing: -.01em; }
@@ -199,7 +198,6 @@ em { font-style: normal; }
   .section { padding: 60px 0; }
   .tabs { justify-content: flex-start; margin-left: -4%; margin-right: -4%; padding-left: 4%; padding-right: 4%; }
   .menu-grid { grid-template-columns: 1fr 1fr; gap: .7rem; }
-  .menu-grid--combo { grid-template-columns: 1fr; gap: 1rem; }
   .menu-grid--combo .dish__desc { display: block; }
   .dish__body { padding: .75rem; }
   .dish__title { font-size: .92rem; }
