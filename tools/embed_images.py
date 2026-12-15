@@ -12,6 +12,7 @@ HTML = ROOT / "index.html"
 MAX_W = {"real-sushi-board": 1600, "real-table": 1200}  # фоны первого экрана — в полном размере
 HERO = {"real-sushi-board", "real-table", "hero-rolls-m"}
 DEFAULT_W = 720
+MAX_W.update({f"combo-{i}": 853 for i in range(1, 7)})  # афиши комбо — в полном размере
 
 files = {p.stem: p for p in sorted((ROOT / "images" / "menu").glob("*.jpg"))}
 files["real-manty"] = ROOT / "images" / "manty.jpeg"
